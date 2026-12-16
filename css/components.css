@@ -1,0 +1,116 @@
+/* Volleybal TurfApp — componentstijlen. Alle waarden komen uit tokens.css. */
+body { margin: 0; background: var(--bg-800); color: var(--text-inverse); font-family: var(--font-body); }
+.ta-stage { padding: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.ta-stage.col { flex-direction: column; align-items: stretch; }
+:where(button, [role="button"], input, select):focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* ---------- Woordmerk ---------- */
+.ta-wordmark { font-family: var(--font-display); font-size: 44px; line-height: 1; font-weight: 800; font-style: italic; letter-spacing: .5px; text-transform: uppercase; color: var(--text-inverse); }
+.ta-wordmark b { color: var(--accent); font-weight: 800; }
+
+/* ---------- Knop ---------- */
+.ta-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--button-h); min-width: var(--touch-min); padding: 0 var(--space-6);
+  border: 0; border-radius: var(--radius-lg); cursor: pointer;
+  font-family: var(--font-body); font-size: 20px; line-height: 1.1; font-weight: 600;
+  color: var(--text-inverse); background: var(--team-a); box-shadow: var(--shadow-edge), var(--shadow-raise); }
+.ta-btn:active { transform: translateY(2px); box-shadow: var(--shadow-edge); }
+.ta-btn svg { width: 22px; height: 22px; flex: none; }
+.ta-btn--b { background: var(--team-b); }
+.ta-btn--confirm { background: var(--confirm); }
+.ta-btn--save { background: var(--save); }
+.ta-btn--danger { background: var(--danger); }
+.ta-btn--tool { background: var(--bg-600); flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3); font-size: 16px; min-width: 96px; }
+.ta-btn--sm { min-height: var(--touch-min); padding: 0 var(--space-4); font-size: 17px; }
+.ta-btn--icon { padding: 0; width: var(--touch-min); font-size: 26px; }
+.ta-btn[disabled] { background: var(--bg-700); color: var(--text-muted); box-shadow: none; cursor: not-allowed; transform: none; }
+
+/* ---------- Menutegel (startscherm) ---------- */
+.ta-tile { display: flex; align-items: stretch; width: 520px; min-height: 120px; border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--bg-700); box-shadow: var(--shadow-edge); color: var(--text-inverse); text-decoration: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; }
+.ta-tile__icon { flex: none; width: 120px; display: grid; place-items: center; background: var(--team-b); }
+.ta-tile__icon svg { width: 56px; height: 56px; }
+.ta-tile__body { flex: 1; padding: var(--space-4) var(--space-6); display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); }
+.ta-tile__title { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 700; }
+.ta-tile__sub { font-size: 17px; line-height: 1.4; color: var(--text-muted); }
+.ta-tile__chev { flex: none; align-self: center; padding-right: var(--space-4); }
+
+/* ---------- Spelersvak ---------- */
+.ta-player { position: relative; width: var(--tile-w); height: var(--tile-h); border: 0; border-radius: var(--radius-md);
+  background: var(--surface-tile); color: var(--ink); box-shadow: var(--shadow-raise); cursor: pointer;
+  font-family: var(--font-display); font-size: 30px; line-height: 1; font-weight: 700; display: grid; place-items: center; }
+.ta-player small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 600; margin-top: 2px; color: var(--ink-muted); }
+.ta-player.is-selected { box-shadow: var(--shadow-select); }
+.ta-player.is-libero { background: var(--active); }
+.ta-player .ta-ball { position: absolute; right: -8px; bottom: -8px; }
+.ta-ball { width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--select); box-shadow: 0 0 0 2px var(--ink); display: inline-block; }
+.ta-rotpos { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--bg-900); color: var(--text-inverse); font-size: 14px; font-weight: 600; text-align: center; }
+
+/* ---------- Speelveld ---------- */
+.ta-court { display: grid; gap: var(--space-2); grid-template-columns: 56px 1fr 56px; width: 640px; padding: var(--space-3); border-radius: var(--radius-xl); background: var(--bg-700); box-shadow: var(--shadow-edge); }
+.ta-court__back { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.ta-court__side { grid-row: 2 / span 3; display: grid; place-items: center; }
+.ta-zone { border-radius: var(--radius-md); background: var(--court-out); color: var(--text-inverse); font-size: 15px; font-weight: 700; text-transform: uppercase; text-align: center; padding: var(--space-2); min-height: 40px; display: grid; place-items: center; border: 0; font-family: var(--font-body); cursor: pointer; }
+.ta-court__side .ta-zone { height: 100%; width: 100%; writing-mode: vertical-rl; padding: var(--space-2) 0; }
+.ta-half { grid-column: 2; background: var(--court); border-radius: var(--radius-md); padding: var(--space-4); display: grid; grid-template-columns: repeat(3, var(--tile-w)); justify-content: space-around; row-gap: var(--space-3); }
+.ta-net { grid-column: 2; height: 40px; border-radius: var(--radius-md); background: var(--net); color: var(--text-inverse); font-family: var(--font-display); font-size: 24px; font-weight: 700; display: grid; place-items: center; letter-spacing: 2px; }
+
+/* ---------- Scorebord ---------- */
+.ta-score { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); border-radius: var(--radius-xl); background: var(--bg-700); box-shadow: var(--shadow-edge); width: 760px; box-sizing: border-box; }
+.ta-score__team { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.1; }
+.ta-score__team span { display: block; font-family: var(--font-body); font-size: 17px; font-weight: 500; color: var(--text-muted); }
+.ta-score__team--b { text-align: right; }
+.ta-score__box { position: relative; min-width: 112px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-tile); color: var(--ink); text-align: center; font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ta-score__box .ta-ball { position: absolute; top: -10px; left: -10px; }
+.ta-score__mid { text-align: center; }
+.ta-score__set { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.ta-score__sets { margin-top: var(--space-1); font-size: 16px; font-weight: 600; color: var(--accent); }
+
+/* ---------- Actiemenu ---------- */
+.ta-menu { width: 300px; border-radius: var(--radius-xl); background: var(--surface-light); color: var(--ink); box-shadow: var(--shadow-edge), var(--shadow-menu); overflow: hidden; }
+.ta-menu__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--team-a); color: var(--text-inverse); font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.ta-menu__head--b { background: var(--team-b); }
+.ta-menu__head .ta-btn { box-shadow: none; background: transparent; }
+.ta-menu__body { padding: var(--space-4); display: grid; gap: var(--space-3); }
+.ta-label { font-size: 16px; line-height: 1.25; font-weight: 600; color: var(--ink-muted); margin-bottom: var(--space-1); }
+.ta-select { width: 100%; min-height: var(--touch-min); border-radius: var(--radius-md); border: 2px solid var(--ink-muted); background: var(--surface-light); color: var(--ink); font: 500 17px/1.2 var(--font-body); padding: 0 var(--space-3); box-sizing: border-box; }
+.ta-input { width: 100%; min-height: var(--touch-min); border-radius: var(--radius-md); border: 2px solid var(--ink-muted); background: var(--surface-light); color: var(--ink); font: 500 17px/1.2 var(--font-body); padding: 0 var(--space-3); box-sizing: border-box; }
+.ta-input.is-invalid { border-color: var(--danger-text); }
+.ta-seg { display: flex; gap: var(--space-2); }
+.ta-seg label { flex: 1; min-height: var(--touch-min); display: flex; align-items: center; justify-content: center; gap: var(--space-1); border-radius: var(--radius-md); border: 2px solid var(--ink-muted); background: var(--surface-light); font-weight: 600; font-size: 16px; cursor: pointer; }
+.ta-seg input { accent-color: var(--ink); margin: 0; }
+.ta-seg label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ta-seg label.goed:has(input:checked) { color: var(--confirm); border-color: var(--confirm); }
+.ta-seg label.fout:has(input:checked) { color: var(--danger-text); border-color: var(--danger-text); }
+
+/* ---------- Teampaneel ---------- */
+.ta-panel { width: 520px; border-radius: var(--radius-xl); background: var(--bg-700); box-shadow: var(--shadow-edge); overflow: hidden; }
+.ta-panel__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--team-a); }
+.ta-panel--b .ta-panel__head { background: var(--team-b); }
+.ta-panel__title { flex: 1; font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+.ta-panel__body { padding: var(--space-4); display: grid; gap: var(--space-2); }
+.ta-panel__row { display: grid; grid-template-columns: 56px 1fr 1fr var(--touch-min); gap: var(--space-2); align-items: center; }
+.ta-panel__th { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.ta-nr { min-height: var(--touch-min); border-radius: var(--radius-md); background: var(--surface-tile); color: var(--ink); font-family: var(--font-display); font-size: 26px; font-weight: 700; display: grid; place-items: center; }
+.ta-cell { min-height: var(--touch-min); border-radius: var(--radius-md); background: var(--surface-light); color: var(--ink); display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-3); font-size: 17px; font-weight: 500; }
+.ta-cell:empty::before { content: "—"; color: var(--ink-muted); }
+.ta-chip { display: inline-block; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--team-a); color: var(--text-inverse); font-size: 14px; font-weight: 700; }
+.ta-chip--lib { background: var(--active); color: var(--ink); }
+
+/* ---------- Turfkeuze (aanvinkvak) ---------- */
+.ta-check { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--touch-min); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface-light); color: var(--ink); font-size: 17px; font-weight: 600; cursor: pointer; }
+.ta-check input { appearance: none; margin: 0; width: 28px; height: 28px; border-radius: var(--radius-sm); border: 2px solid var(--ink-muted); background: var(--surface-light); display: grid; place-items: center; cursor: pointer; }
+.ta-check input:checked { background: var(--confirm); border-color: var(--confirm); }
+.ta-check input:checked::after { content: ""; width: 7px; height: 13px; border: solid var(--text-inverse); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+
+/* ---------- Melding ---------- */
+.ta-note { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-light); color: var(--ink); font-size: 17px; line-height: 1.4; box-shadow: var(--shadow-edge); width: 640px; box-sizing: border-box; }
+.ta-note__tag { flex: none; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 700; color: var(--text-inverse); }
+.ta-note--ok .ta-note__tag { background: var(--confirm); }
+.ta-note--save .ta-note__tag { background: var(--save); }
+.ta-note--error .ta-note__tag { background: var(--danger); }
+.ta-note--warn .ta-note__tag { background: var(--select); color: var(--ink); }
+.ta-note__text { flex: 1; }
+.ta-note__actions { display: flex; gap: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) { .ta-btn:active { transform: none; } }
